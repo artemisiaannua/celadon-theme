@@ -7,6 +7,14 @@
   "author": "artemisiaannua",
   "license": "MIT",
   "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/artemisiaannua/celadon-theme.git"
+  },
+  "bugs": {
+    "url": "https://github.com/artemisiaannua/celadon-theme/issues"
+  },
+  "homepage": "https://github.com/artemisiaannua/celadon-theme#readme",
   "keywords": [
     "theme",
     "color-theme",

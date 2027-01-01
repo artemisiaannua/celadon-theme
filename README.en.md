@@ -2,7 +2,11 @@
 
 **The main product is a warm-paper, celadon-accent day / night palette** ([`palette.json`](palette.json) / [`PALETTE.md`](PALETTE.md)). The four platform themes — VS Code, Obsidian, Microsoft Edge, SumatraPDF — are **usage examples** of that single palette: every colour comes from it.
 
+**Repository**: <https://github.com/artemisiaannua/celadon-theme> · **Releases**: <https://github.com/artemisiaannua/celadon-theme/releases>
+
 ## The palette
+
+![Celadon palette preview](assets/palette-preview.png)
 
 Core tokens (all 34 entries, the 12 syntax classes, ANSI 16 and branch colours are in [`PALETTE.md`](PALETTE.md); machine-readable source of truth: [`palette.json`](palette.json)):
 

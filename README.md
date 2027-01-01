@@ -2,7 +2,11 @@
 
 **主角是一套暖米底、青灰强调的日 / 夜色板**（[`palette.json`](palette.json) / [`PALETTE.md`](PALETTE.md)）。下面四个平台主题 —— VS Code、Obsidian、Microsoft Edge、SumatraPDF —— 是同一份色板的**应用示例**：全部只从色板取色，不另起色值。
 
+**仓库**：<https://github.com/artemisiaannua/celadon-theme> · **发布 / 下载**：<https://github.com/artemisiaannua/celadon-theme/releases>
+
 ## 色板
+
+![Celadon 青瓷色板预览](assets/palette-preview.png)
 
 核心 token（完整 34 项、12 类语法色、ANSI 16 色、分支 10 色见 [`PALETTE.md`](PALETTE.md)，机器可读权威源 [`palette.json`](palette.json)）：
 

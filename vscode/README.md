@@ -2,6 +2,8 @@
 
 暖米底、青灰强调的浅色与夜间两套配色；界面颜色、语法高亮与终端 ANSI 色全部取自同一套青瓷色板。纯声明式配色：没有 `main`、没有 `activationEvents`、没有脚本，不进入扩展宿主进程。
 
+仓库 / 问题反馈：<https://github.com/artemisiaannua/celadon-theme> · <https://github.com/artemisiaannua/celadon-theme/issues>
+
 ## 安装
 
 - `code --install-extension Celadon-1.0.0.vsix --force`（或在 VS Code「扩展 → … → 从 VSIX 安装…」）

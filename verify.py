@@ -178,7 +178,6 @@ def main():
         "user folder": re.compile(r"\\Users\\|AppData"),
         "workspace": re.compile(r"workspace\\|record\\|backup\\|edge-keys"),
         "private key": re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
-        "repo url": re.compile(r"github\.com/artemisiaannua"),
     }
     leaks = []
     for p in all_files:
@@ -440,6 +439,12 @@ def main():
     check(all((ROOT / d / "SETTINGS.md").is_file() for d in ("vscode", "obsidian", "edge", "sumatrapdf")),
           "each of the four examples ships SETTINGS.md (recommended settings)")
     check("致谢" in readme and "acknowledgements" in readme_en.lower(), "READMEs credit the upstream bases (acknowledgements)")
+    check("github.com/artemisiaannua/celadon-theme" in ((pkg.get("repository") or {}).get("url", ""))
+          and "github.com/artemisiaannua/celadon-theme" in readme and "github.com/artemisiaannua/celadon-theme" in readme_en,
+          "repository links present (vscode/package.json repository + READMEs)")
+    preview = ROOT / "assets" / "palette-preview.png"
+    check(preview.is_file() and png_size(preview) == (1600, 1000), "assets/palette-preview.png is 1600x1000")
+    check("assets/palette-preview.png" in readme and "assets/palette-preview.png" in readme_en, "READMEs embed assets/palette-preview.png")
     check(("Celadon-%s.vsix" % version) in (ROOT / "vscode" / "README.md").read_text(encoding="utf-8"), "vscode/README.md names the current VSIX")
     check(("Celadon-Day-%s.zip" % version) in (edge / "README.md").read_text(encoding="utf-8"), "edge/README.md names the current packages")
 
