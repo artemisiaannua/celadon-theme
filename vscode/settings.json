@@ -1,0 +1,15 @@
+{
+  "workbench.colorTheme": "青瓷 · 浅色",
+
+  "editor.inlayHints.enabled": "offUnlessPressed",
+  "editor.hover.delay": 1200,
+  "editor.cursorBlinking": "phase",
+  "editor.lightbulb.enabled": "off",
+  "editor.minimap.enabled": false,
+  "breadcrumbs.enabled": false,
+  "editor.stickyScroll.enabled": false,
+  "editor.occurrencesHighlight": "off",
+  "editor.selectionHighlight": false,
+
+  "editor.lineHeight": 1.78
+}

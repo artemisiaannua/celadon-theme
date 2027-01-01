@@ -1,0 +1,17 @@
+; Put these lines in SumatraPDF-settings.txt (advanced settings).
+; Requires the Celadon Day / Celadon Night definitions from themes\sumatrapdf-celadon-themes.txt.
+LastLightTheme = Celadon Day
+LastDarkTheme = Celadon Night
+
+Shortcuts [
+	[
+		Name = Celadon Toggle Light Dark
+		Cmd = CmdToggleLightDarkTheme
+		Key = Ctrl + Alt + T
+	]
+	[
+		Name = Celadon Toggle Page Follow
+		Cmd = CmdSetDocumentColorsFollowTheme toggle
+		Key = Ctrl + Alt + P
+	]
+]

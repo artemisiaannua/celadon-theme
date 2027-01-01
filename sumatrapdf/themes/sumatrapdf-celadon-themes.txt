@@ -1,0 +1,44 @@
+Themes [
+	[
+		Name = Celadon Day
+		TextColor = #2B2B2B
+		BackgroundColor = #F6F2E8
+		ControlBackgroundColor = #F6F2E8
+		TabBarBackgroundColor = #F6F2E8
+		ActiveTabBackgroundColor = #EDE7DB
+		ActiveTabTextColor = #2B2B2B
+		InactiveTabBackgroundColor = #F6F2E8
+		LinkColor = #3F6579
+		DisabledTextColor = #776D5E
+		DarkerTextColor = #67635B
+		HotBackgroundColor = #EDE7DB
+		EdgeColor = #B9AD9B
+		HotEdgeColor = #8A8274
+		DisabledEdgeColor = #E5DED0
+		NotificationBackgroundColor = #F3EFE7
+		NotificationHighlightColor = #F4E5AD
+		NotificationHighlightTextColor = #2B2B2B
+		ColorizeControls = true
+	]
+	[
+		Name = Celadon Night
+		TextColor = #DED8CC
+		BackgroundColor = #1D1B18
+		ControlBackgroundColor = #1D1B18
+		TabBarBackgroundColor = #1D1B18
+		ActiveTabBackgroundColor = #3A342C
+		ActiveTabTextColor = #DED8CC
+		InactiveTabBackgroundColor = #1D1B18
+		LinkColor = #8FAEBD
+		DisabledTextColor = #9A9184
+		DarkerTextColor = #ADA395
+		HotBackgroundColor = #3A342C
+		EdgeColor = #5A5245
+		HotEdgeColor = #887F6F
+		DisabledEdgeColor = #443E35
+		NotificationBackgroundColor = #2E2A24
+		NotificationHighlightColor = #5E512F
+		NotificationHighlightTextColor = #DED8CC
+		ColorizeControls = true
+	]
+]

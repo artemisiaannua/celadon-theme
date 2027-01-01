@@ -1,0 +1,17 @@
+* text=auto eol=lf
+
+# Windows batch helpers keep CRLF
+*.cmd text eol=crlf
+
+# binary artefacts
+*.png binary
+*.zip binary
+*.vsix binary
+*.crx binary
+
+# Byte-exact upstream and generated files: never convert line endings.
+# obsidian/upstream/minimal-9.1.4.theme.css is SHA-256 pinned; obsidian/theme.css
+# is verified byte-for-byte against it; vscode/upstream files are SHA-256 pinned.
+obsidian/upstream/* -text
+obsidian/theme.css -text
+vscode/upstream/theme-defaults/*.json -text

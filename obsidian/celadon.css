@@ -1,0 +1,613 @@
+/* ==========================================================================
+   Celadon for Obsidian — overlay for Minimal 9.1.4
+   --------------------------------------------------------------------------
+   Base: Minimal Theme for Obsidian 9.1.4 (MIT, Copyright 2020-2026 Steph Ango
+   / @kepano), kept verbatim in ../upstream/minimal-9.1.4.theme.css and
+   prepended by build.py. This overlay retints Minimal with the Celadon
+   palette, leaves font families to Obsidian's Appearance settings, and
+   (section 10) restructures the document reading typography. Minimal's app
+   shell and component shapes stay as upstream.
+
+   Palette source: palette.json at the repository root (celadon 1.0.0).
+   No font families, @font-face, remote URL, font payload, image or script:
+   set Interface / Text / Monospace fonts in Obsidian Settings → Appearance.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Typography tokens — sizes, weights and rhythm only (2026-12-25).
+      Font families are intentionally NOT chosen by this theme: set
+      Interface font / Text font / Monospace font in Obsidian → Settings →
+      Appearance → Font. Minimal's --font-editor references an undefined
+      --font-editor-override; the single pass-through below points it at
+      Obsidian's own --font-text so the GUI Text font also reaches the
+      editor. It names no font and is not a font selection.
+   -------------------------------------------------------------------------- */
+body.theme-light,
+body.theme-dark {
+  --font-editor: var(--font-text);
+  --bold-weight: 600;
+  --line-height: 1.9;
+
+  /* Reading measure and vertical rhythm. 46rem at 16px is about 46 CJK
+     glyphs per line — deliberately wider than Minimal's 40rem, while 1.9
+     line-height keeps dense Chinese prose airy. */
+  --line-width: 46rem;
+  --p-spacing: 1.15rem;
+  --heading-spacing: 2.2em;
+
+  /* Heading scale rebuilt for long-form reading. Minimal's defaults compress
+     h1–h4 to 1.125/1.05/1/0.9em, which leaves almost no hierarchy in prose. */
+  --inline-title-size: 2rem;
+  --inline-title-weight: 600;
+  --inline-title-line-height: 1.3;
+  --inline-title-color: var(--celadon-text);
+  --inline-title-margin-bottom: 1.25rem;
+  --h1-size: 1.875rem;
+  --h2-size: 1.5rem;
+  --h3-size: 1.1875rem;
+  --h4-size: 1.0625rem;
+  --h5-size: 0.9375rem;
+  --h6-size: 0.875rem;
+  --h1-weight: 600;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 600;
+  --h1-line-height: 1.3;
+  --h2-line-height: 1.35;
+  --h3-line-height: 1.45;
+  --h4-line-height: 1.55;
+  --h5-line-height: 1.6;
+  --h6-line-height: 1.6;
+  --h1-letter-spacing: 0;
+  --h2-letter-spacing: 0;
+  --h3-letter-spacing: 0;
+  --h4-letter-spacing: 0;
+  --h5-letter-spacing: 0.01em;
+  --h6-letter-spacing: 0.02em;
+  --h1-color: var(--celadon-text);
+  --h2-color: var(--celadon-text);
+  --h3-color: var(--celadon-text);
+  --h4-color: var(--celadon-text);
+  --h5-color: var(--celadon-text-muted);
+  --h6-color: var(--celadon-text-muted);
+  --h5-variant: normal;
+  --h6-variant: normal;
+
+  /* Lists, tables and code get their own comfortable densities. */
+  --list-spacing: 0.28em;
+  --table-text-size: 0.9375rem;
+  --table-cell-padding: 0.55em 0.85em;
+  --table-header-border-color: var(--celadon-line-strong);
+  --code-size: 0.9375em;
+  --font-code: calc(var(--font-adaptive-normal) * 0.94);
+}
+
+/* --------------------------------------------------------------------------
+   2. Celadon palette tokens — light
+   -------------------------------------------------------------------------- */
+body.theme-light {
+  --celadon-bg: #FAF8F1;
+  --celadon-surface: #F6F2E8;
+  --celadon-surface-alt: #F3EFE7;
+  --celadon-active: #EDE7DB;
+  --celadon-text: #2B2B2B;
+  --celadon-text-muted: #67635B;
+  --celadon-text-faint: #776D5E;
+  --celadon-line: #E5DED0;
+  --celadon-line-strong: #B9AD9B;
+  --celadon-line-control: #8A8274;
+  --celadon-accent: #496879;
+  --celadon-accent-hover: #405E6C;
+  --celadon-on-accent: #FAF8F1;
+  --celadon-link: #3F6579;
+  --celadon-link-hover: #345A6B;
+  --celadon-selection: #DDE6EA;
+  --celadon-highlight: #F4E5AD;
+  --celadon-find: #E8D48F;
+  --celadon-code-bg: #F2EEE6;
+  --celadon-code-block: #F2EEE6;
+  --celadon-syntax-comment: #6F685F;
+  --celadon-syntax-keyword: #7A4A6B;
+  --celadon-syntax-string: #72691F;
+  --celadon-syntax-function: #46704F;
+  --celadon-syntax-number: #8A5A2A;
+  --celadon-syntax-type: #3F6579;
+  --celadon-syntax-tag: #3F6579;
+  --celadon-syntax-attribute: #5E4A80;
+  --celadon-syntax-parameter: #2E6E66;
+  --celadon-syntax-const: #124457;
+  --celadon-syntax-escape: #AC4C1A;
+  --celadon-syntax-punctuation: #4B4640;
+  --celadon-const: #4A6F82;
+  --celadon-error: #8A4A42;
+  --celadon-warning: #A05A20;
+  --celadon-chart-yellow: #8A6A1F;
+  --celadon-rgb-text: 43, 43, 43;
+  --celadon-rgb-bg: 250, 248, 241;
+  --celadon-rgb-accent: 73, 104, 121;
+}
+
+/* --------------------------------------------------------------------------
+   3. Celadon palette tokens — dark
+   -------------------------------------------------------------------------- */
+body.theme-dark {
+  --celadon-bg: #24211D;
+  --celadon-surface: #1D1B18;
+  --celadon-surface-alt: #2E2A24;
+  --celadon-active: #3A342C;
+  --celadon-text: #DED8CC;
+  --celadon-text-muted: #ADA395;
+  --celadon-text-faint: #9A9184;
+  --celadon-line: #443E35;
+  --celadon-line-strong: #5A5245;
+  --celadon-line-control: #887F6F;
+  --celadon-accent: #8FAEBD;
+  --celadon-accent-hover: #A8C2CD;
+  --celadon-on-accent: #1D1B18;
+  --celadon-link: #8FAEBD;
+  --celadon-link-hover: #A8C2CD;
+  --celadon-selection: #384C55;
+  --celadon-highlight: #5E512F;
+  --celadon-find: #584D2C;
+  --celadon-code-bg: #332E27;
+  --celadon-code-block: #2E2A24;
+  --celadon-syntax-comment: #9A9184;
+  --celadon-syntax-keyword: #C0A3C9;
+  --celadon-syntax-string: #C6D08A;
+  --celadon-syntax-function: #A3B18A;
+  --celadon-syntax-number: #D4B896;
+  --celadon-syntax-type: #8FAEBD;
+  --celadon-syntax-tag: #8FAEBD;
+  --celadon-syntax-attribute: #EDCBEE;
+  --celadon-syntax-parameter: #8FB5A2;
+  --celadon-syntax-const: #BFD5DE;
+  --celadon-syntax-escape: #E9A88F;
+  --celadon-syntax-punctuation: #BBB6AE;
+  --celadon-const: #8FB0C2;
+  --celadon-error: #C98A7D;
+  --celadon-warning: #D4B896;
+  --celadon-chart-yellow: #D4B896;
+  --celadon-rgb-text: 222, 216, 204;
+  --celadon-rgb-bg: 36, 33, 29;
+  --celadon-rgb-accent: 143, 174, 189;
+}
+
+/* --------------------------------------------------------------------------
+   4. Minimal's dynamic tokens → Celadon
+      bg1 canvas · bg2 panel · bg3 hover/active · ui1–3 lines/controls
+      tx1–4 text · ax1–3 accent · hl1 selection · hl2 highlight · sp1 on accent
+   -------------------------------------------------------------------------- */
+body.theme-light,
+body.theme-dark {
+  --bg1: var(--celadon-bg);
+  --bg2: var(--celadon-surface);
+  --bg3: var(--celadon-active);
+  --ui1: var(--celadon-line);
+  --ui2: var(--celadon-line-strong);
+  --ui3: var(--celadon-line-control);
+  --tx1: var(--celadon-text);
+  --tx2: var(--celadon-text-muted);
+  /* Obsidian's text-faint is used for small metadata on surfaceAlt/codeBg;
+     use palette "comment" (#6F685F light / #9A9184 dark) so it clears 4.5:1. */
+  --tx3: var(--celadon-syntax-comment);
+  --tx4: var(--celadon-text-faint);
+  --ax1: var(--celadon-accent);
+  --ax2: var(--celadon-accent-hover);
+  --ax3: var(--celadon-accent);
+  --hl1: var(--celadon-selection);
+  --hl2: var(--celadon-highlight);
+  --sp1: var(--celadon-on-accent);
+  --mono0: var(--celadon-bg);
+  --mono100: var(--celadon-text);
+}
+
+/* --------------------------------------------------------------------------
+   5. Obsidian semantic variables that Minimal leaves to the default theme.
+      These are the values that keep native components (settings, prompts,
+      menus, Bases, Canvas, Graph, callouts, code, editor) on the palette.
+   -------------------------------------------------------------------------- */
+body.theme-light,
+body.theme-dark {
+  /* surfaces */
+  --background-primary: var(--celadon-bg);
+  --background-primary-alt: var(--celadon-surface);
+  --background-secondary: var(--celadon-surface);
+  --background-secondary-alt: var(--celadon-bg);
+  --background-table-rows: var(--celadon-surface);
+  --background-modifier-form-field: var(--celadon-surface-alt);
+  --background-modifier-form-field-highlighted: var(--celadon-surface-alt);
+  --background-modifier-hover: var(--celadon-active);
+  --background-modifier-active-hover: var(--celadon-active);
+  --background-modifier-accent: var(--celadon-accent);
+  --background-modifier-border: var(--celadon-line);
+  --background-modifier-border-hover: var(--celadon-line-strong);
+  --background-modifier-border-focus: var(--celadon-accent);
+  --background-modifier-success: var(--celadon-syntax-function);
+  --background-modifier-error: var(--celadon-error);
+  --background-modifier-warning: var(--celadon-warning);
+  --interactive-normal: var(--celadon-surface-alt);
+  --interactive-hover: var(--celadon-active);
+  --interactive-accent: var(--celadon-accent);
+  --interactive-accent-hover: var(--celadon-accent-hover);
+  --interactive-accent-rgb: var(--celadon-rgb-accent);
+  /* Obsidian defaults left outside Minimal: Canvas node default and the
+     PDF.js focus ring used to leak #c0c0c0 / #0060df; keep them in palette. */
+  --canvas-color: var(--celadon-accent);
+  --focus-ring-color: var(--celadon-accent);
+  --focus-ring-outline: 2px solid var(--celadon-accent);
+  --checkbox-color: var(--celadon-accent);
+  --checkbox-color-hover: var(--celadon-accent-hover);
+  --checkbox-border-color: var(--celadon-line-control);
+  --checkbox-border-color-hover: var(--celadon-accent);
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: var(--celadon-line-control);
+  --scrollbar-active-thumb-bg: var(--celadon-accent);
+  --active-line-bg: var(--celadon-active);
+  --callout-quote: var(--celadon-text-muted);
+  --indentation-guide-color: var(--celadon-line);
+  --indentation-guide-color-active: var(--celadon-line-strong);
+  --input-placeholder-color: var(--celadon-text-muted);
+  --slider-track-background: var(--celadon-line-strong);
+  --slider-thumb-background: var(--celadon-bg);
+
+  /* text and links */
+  --text-normal: var(--celadon-text);
+  --text-muted: var(--celadon-text-muted);
+  --text-faint: var(--celadon-syntax-comment);
+  --text-formatting: var(--celadon-text-faint);
+  --text-bold: var(--celadon-text);
+  --text-italic: var(--celadon-text);
+  --text-blockquote: var(--celadon-text-muted);
+  --text-code: var(--celadon-text);
+  --text-on-accent: var(--celadon-on-accent);
+  --text-on-accent-inverted: var(--celadon-text);
+  --text-accent: var(--celadon-link);
+  --text-accent-hover: var(--celadon-link-hover);
+  --text-error: var(--celadon-error);
+  --text-warning: var(--celadon-warning);
+  --text-success: var(--celadon-syntax-function);
+  --link-color: var(--celadon-link);
+  --link-color-hover: var(--celadon-link-hover);
+  --link-external-color: var(--celadon-link);
+  --link-external-color-hover: var(--celadon-link-hover);
+  --text-selection: var(--celadon-selection);
+  --text-highlight-bg: var(--celadon-highlight);
+  --text-highlight-bg-active: var(--celadon-find);
+  --hr-color: var(--celadon-line);
+  --quote-opening-modifier: var(--celadon-line);
+  --blockquote-border-color: var(--celadon-line);
+
+  /* code — inline uses codeBg, block uses codeBlock (rules in section 9) */
+  --code-background: var(--celadon-code-bg);
+  --code-normal: var(--celadon-text);
+  --code-border-color: var(--celadon-line);
+  --code-bracket-background: var(--celadon-active);
+  --code-comment: var(--celadon-syntax-comment);
+  --code-function: var(--celadon-syntax-function);
+  --code-important: var(--celadon-warning);
+  --code-keyword: var(--celadon-syntax-keyword);
+  --code-operator: var(--celadon-syntax-keyword);
+  --code-property: var(--celadon-text);
+  --code-punctuation: var(--celadon-syntax-punctuation);
+  --code-string: var(--celadon-syntax-string);
+  --code-tag: var(--celadon-syntax-tag);
+  --code-value: var(--celadon-syntax-number);
+
+  /* Minimal state overrides that its token map would otherwise derive */
+  --background-modifier-box-shadow: transparent;
+  --shadow-color: transparent;
+  --btn-shadow-color: transparent;
+  --icon-color: var(--celadon-text-muted);
+  --icon-color-hover: var(--celadon-text);
+  --icon-color-active: var(--celadon-accent);
+  --icon-color-focused: var(--celadon-text);
+  --nav-item-background-hover: var(--celadon-active);
+  --nav-item-background-active: var(--celadon-active);
+  --nav-item-color: var(--celadon-text-muted);
+  --nav-item-color-hover: var(--celadon-text);
+  --nav-item-color-active: var(--celadon-text);
+  --tab-text-color: var(--celadon-text-muted);
+  --tab-text-color-active: var(--celadon-text);
+  --titlebar-text-color: var(--celadon-text-muted);
+  --titlebar-text-color-focused: var(--celadon-text);
+  --tag-color: var(--celadon-text-muted);
+  --tag-border-color: var(--celadon-line);
+  --tag-border-color-hover: var(--celadon-line-strong);
+  --tag-color-hover: var(--celadon-text);
+}
+
+/* --------------------------------------------------------------------------
+   6. Obsidian's built-in base scales and status colours. Minimal normally
+      falls back to Obsidian's gray scale (#ffffff/#f6f6f6/#222222 …) for
+      components it does not map; retint those so no cool gray or default
+      accent leaks through.
+   -------------------------------------------------------------------------- */
+body.theme-light,
+body.theme-dark {
+  --color-base-00: var(--celadon-bg);
+  --color-base-05: var(--celadon-surface);
+  --color-base-10: var(--celadon-surface-alt);
+  --color-base-20: var(--celadon-surface);
+  --color-base-25: var(--celadon-active);
+  --color-base-30: var(--celadon-line);
+  --color-base-35: var(--celadon-line-strong);
+  --color-base-40: var(--celadon-line-control);
+  --color-base-50: var(--celadon-text-faint);
+  --color-base-60: var(--celadon-text-muted);
+  --color-base-70: var(--celadon-text-muted);
+  --color-base-100: var(--celadon-text);
+
+  --color-red: var(--celadon-error);
+  --color-orange: var(--celadon-warning);
+  --color-yellow: var(--celadon-chart-yellow);
+  --color-green: var(--celadon-syntax-function);
+  --color-cyan: var(--celadon-const);
+  --color-blue: var(--celadon-syntax-type);
+  --color-purple: var(--celadon-syntax-keyword);
+  --color-pink: var(--celadon-syntax-attribute);
+
+  --color-accent: var(--celadon-accent);
+  --color-accent-1: var(--celadon-accent);
+  --color-accent-2: var(--celadon-accent-hover);
+
+  --mono-0: var(--celadon-bg);
+  --mono-100: var(--celadon-text);
+  --mono-rgb-0: var(--celadon-rgb-bg);
+  --mono-rgb-100: var(--celadon-rgb-text);
+}
+
+/* RGB triplets for Obsidian's rgba()/rgb() consumers. */
+body.theme-light {
+  --color-red-rgb: 138, 74, 66;
+  --color-orange-rgb: 160, 90, 32;
+  --color-yellow-rgb: 138, 106, 31;
+  --color-green-rgb: 70, 112, 79;
+  --color-cyan-rgb: 74, 111, 130;
+  --color-blue-rgb: 63, 101, 121;
+  --color-purple-rgb: 122, 74, 107;
+  --color-pink-rgb: 94, 74, 128;
+  --accent-h: 201.2;
+  --accent-s: 24.7%;
+  --accent-l: 38%;
+  --color-accent-hsl: 201.2, 24.7%, 38%;
+}
+body.theme-dark {
+  --color-red-rgb: 201, 138, 125;
+  --color-orange-rgb: 212, 184, 150;
+  --color-yellow-rgb: 212, 184, 150;
+  --color-green-rgb: 163, 177, 138;
+  --color-cyan-rgb: 143, 176, 194;
+  --color-blue-rgb: 143, 174, 189;
+  --color-purple-rgb: 192, 163, 201;
+  --color-pink-rgb: 237, 203, 238;
+  --accent-h: 199.6;
+  --accent-s: 25.8%;
+  --accent-l: 65.1%;
+  --color-accent-hsl: 199.6, 25.8%, 65.1%;
+}
+
+/* --------------------------------------------------------------------------
+   7. Native checkbox / check list marker on the accent surface. Obsidian
+      paints the tick with --checkbox-marker-color; on Celadon the accent
+      needs the light canvas (light) or the dark panel (dark) as its marker.
+   -------------------------------------------------------------------------- */
+body.theme-light,
+body.theme-dark {
+  --checkbox-marker-color: var(--celadon-on-accent);
+}
+
+/* --------------------------------------------------------------------------
+   8. Print — Minimal hard-codes --code-background:#eeeeee !important inside
+      @media print. Re-point it at Celadon's code block surface.
+   -------------------------------------------------------------------------- */
+@media print {
+  .print {
+    --code-background: var(--celadon-code-block) !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. Inline code vs. fenced code. Obsidian uses one --code-background var
+      for both; Celadon has codeBg (inline) and codeBlock (fenced).
+   -------------------------------------------------------------------------- */
+.markdown-rendered pre,
+.cm-s-obsidian div.HyperMD-codeblock-bg,
+.cm-s-obsidian div.HyperMD-codeblock-begin-bg,
+.cm-s-obsidian div.HyperMD-codeblock-end-bg {
+  background-color: var(--celadon-code-block);
+}
+
+/* ==========================================================================
+   10. Reading typography rebuild — the middle column only
+   --------------------------------------------------------------------------
+   Minimal keeps the page airy but its type scale is deliberately tiny (h1
+   18px, h2 16.8px, h3 16px) and its list/table padding is cramped. Celadon
+   keeps Minimal's shell and components, and rebuilds the prose layer:
+     · 46rem measure (~46 CJK glyphs; wider than Minimal's 40rem), 1.9 line-height, 1.15rem paragraph gap
+     · editorial heading scale 30/24/19/17/15/14px, one 600 weight family
+     · roomier lists, tables, blockquotes, callouts and fenced code
+     · calmer link decoration and balanced title wraps
+   All rules below are limited to document content (never the app shell).
+   ========================================================================== */
+
+/* Breathing room at the top and bottom of the document, in reading view and
+   live preview alike (Minimal's native --file-margins hook). */
+.is-readable-line-width {
+  --file-margins: 2.5rem 0 4rem 0;
+}
+
+/* Inline title (the document name) is the strongest level in the prose. */
+.markdown-preview-view .inline-title,
+.markdown-source-view.mod-cm6 .inline-title {
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+/* Reading-view headings: no negative tracking on Chinese, balanced wraps. */
+.markdown-preview-view.markdown-rendered h1,
+.markdown-preview-view.markdown-rendered h2,
+.markdown-preview-view.markdown-rendered h3,
+.markdown-preview-view.markdown-rendered h4,
+.markdown-preview-view.markdown-rendered h5,
+.markdown-preview-view.markdown-rendered h6 {
+  text-wrap: balance;
+}
+
+/* When a note opens with its own H1, do not print the file name a second
+   time above it. Notes without a leading H1 keep the styled inline title. */
+.markdown-preview-sizer > .mod-header:has(+ .el-h1) .inline-title {
+  display: none;
+}
+.markdown-source-view.mod-cm6 .cm-sizer:has(.cm-content > .cm-line:first-child.HyperMD-header-1) > .inline-title {
+  display: none;
+}
+
+/* Paragraphs: a quiet rhythm with widow-friendly wrapping where supported. */
+.markdown-preview-view.markdown-rendered {
+  text-wrap: pretty;
+}
+
+/* Lists: slightly more air between items, tighter hanging indents at depth. */
+.markdown-preview-view.markdown-rendered ul,
+.markdown-preview-view.markdown-rendered ol {
+  line-height: var(--line-height);
+}
+.markdown-preview-view.markdown-rendered li > ul,
+.markdown-preview-view.markdown-rendered li > ol {
+  margin-block: 0.25em 0.1em;
+}
+.markdown-preview-view.markdown-rendered li + li {
+  margin-top: 0.12em;
+}
+
+/* Blockquotes become a calm, clearly bounded reading band rather than a
+   bare grey line. The text stays on --text-muted (5.35:1 on --surface). */
+.markdown-preview-view.markdown-rendered blockquote {
+  margin-block: 1.35em;
+  padding: 0.75em 1.1em 0.75em 1.2em;
+  border-left: 3px solid var(--celadon-line-strong);
+  border-radius: 0 6px 6px 0;
+  background-color: var(--celadon-surface);
+  color: var(--celadon-text-muted);
+}
+.markdown-preview-view.markdown-rendered blockquote p {
+  margin-block: 0;
+}
+.markdown-preview-view.markdown-rendered blockquote p + p {
+  margin-top: 0.6em;
+}
+
+/* Callouts: stop Minimal's 28px paragraph margins from inflating the
+   tinted box; give the title enough weight to scan. */
+.callout-title {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.callout-content > :first-child {
+  margin-top: 0;
+}
+.callout-content > :last-child {
+  margin-bottom: 0;
+}
+.callout-content p {
+  margin-block: 0.5em;
+}
+/* AA commercial contrast check: at Obsidian's default 10% oklch tint the
+   light Warning title (#A05A20) is 4.34:1 and Tip (#4A6F82) 4.45:1 on their
+   callout surfaces. Lower the shared tint to 6% so every callout title keeps
+   its palette colour and clears 4.5:1 (measured ~4.61 / 4.71 in light). */
+.callout.callout {
+  background-color: color-mix(in oklch, var(--callout-color) 6%, transparent);
+}
+
+/* Tables: 15px body, taller rows, header band, quiet row rules. Works in
+   reading view and in Minimal's Live Preview table widget (.markdown-rendered). */
+.markdown-rendered table {
+  font-size: var(--table-text-size);
+  line-height: 1.55;
+  margin-block: 1.35em;
+}
+.markdown-rendered th,
+.markdown-rendered td {
+  padding: var(--table-cell-padding);
+  vertical-align: top;
+}
+.markdown-rendered th {
+  font-weight: 600;
+  background-color: var(--celadon-surface);
+  border-bottom: 1px solid var(--celadon-line-strong);
+}
+/* Obsidian alternates table-column backgrounds through a more specific
+   :nth-child(2n+2) rule; keep the whole header band on the same surface. */
+.markdown-rendered thead tr > th,
+.markdown-rendered thead tr > th:nth-child(2n+2) {
+  background-color: var(--celadon-surface);
+}
+.markdown-rendered td {
+  border-bottom: 1px solid var(--celadon-line);
+}
+.markdown-rendered tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Fenced code: larger type, shorter code leading than prose, breathing room
+   and the 8px document radius. Inline code keeps its compact pill. */
+.markdown-preview-view.markdown-rendered pre {
+  padding: 1em 1.2em;
+  border-radius: 8px;
+}
+.markdown-preview-view.markdown-rendered pre code[class*="language-"] {
+  font-size: var(--code-size);
+  line-height: 1.65;
+}
+.markdown-source-view.mod-cm6 .HyperMD-codeblock {
+  line-height: 1.65;
+}
+
+/* Links: a fine underline makes link extent visible without competing with
+   the text colour. --celadon-link is 5.90:1 (light) / 6.84:1 (dark). */
+.markdown-preview-view.markdown-rendered a.internal-link,
+.markdown-preview-view.markdown-rendered a.external-link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.075em;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, var(--celadon-link) 48%, transparent);
+}
+
+/* Horizontal rules are chapter-scale breaks, not dividers. */
+.markdown-preview-view.markdown-rendered hr {
+  margin-block: 2.4em;
+}
+
+/* Dark UI faint text: palette "comment" (#9A9184) reaches only 4.33:1 on
+   inline-code background #332E27; use the next palette step (text-muted,
+   #ADA395) for dark Mode so every faint-text surface clears 4.5:1. Light
+   keeps comment #6F685F (4.75+ on all three surfaces). */
+body.theme-dark.theme-dark {
+  --tx3: var(--celadon-text-muted);
+  --text-faint: var(--celadon-text-muted);
+}
+
+/* ==========================================================================
+   11. Token alignment with the VS Code theme (0.9.5)
+   --------------------------------------------------------------------------
+   Obsidian's app.css maps several Prism / CodeMirror roles onto one --code-*
+   bucket (property-access shares --code-function, attr-name shares
+   --code-string, parameter shares --code-property). The rules below split the
+   roles that the 0.9.4 audit found out of sync with VS Code: operator,
+   variable, member access, attribute name (plus parameter / class-name /
+   attr-value / at-rule). Colours come from the --celadon-syntax-* tokens in
+   sections 2–3; no new values.
+   ========================================================================== */
+.markdown-rendered .token.parameter { color: var(--celadon-syntax-parameter); }
+.markdown-rendered .token.property-access { color: var(--celadon-syntax-parameter); }
+.markdown-rendered .token.attr-name { color: var(--celadon-syntax-attribute); }
+.markdown-rendered .token.class-name { color: var(--celadon-syntax-type); }
+.markdown-rendered .token.attr-value { color: var(--celadon-syntax-string); }
+.markdown-rendered .token.atrule { color: var(--celadon-syntax-keyword); }
+.cm-editor .cm-property { color: var(--celadon-syntax-parameter); }
+.cm-editor .cm-attribute { color: var(--celadon-syntax-attribute); }
+.cm-editor .cm-type { color: var(--celadon-syntax-type); }
+.cm-editor .cm-qualifier { color: var(--celadon-syntax-type); }

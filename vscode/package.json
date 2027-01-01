@@ -1,0 +1,42 @@
+{
+  "name": "celadon-theme",
+  "displayName": "Celadon 青瓷",
+  "description": "暖米底、青灰强调的浅色与夜间主题。",
+  "version": "1.0.0",
+  "publisher": "artemisiaannua",
+  "author": "artemisiaannua",
+  "license": "MIT",
+  "icon": "icon.png",
+  "keywords": [
+    "theme",
+    "color-theme",
+    "celadon",
+    "light",
+    "dark",
+    "warm",
+    "青瓷"
+  ],
+  "engines": {
+    "vscode": "^1.145.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "青瓷 · 浅色",
+        "uiTheme": "vs",
+        "path": "./themes/celadon-light.json"
+      },
+      {
+        "label": "青瓷 · 夜间",
+        "uiTheme": "vs-dark",
+        "path": "./themes/celadon-dark.json"
+      }
+    ],
+    "configurationDefaults": {
+      "editor.lineHeight": 1.78
+    }
+  }
+}

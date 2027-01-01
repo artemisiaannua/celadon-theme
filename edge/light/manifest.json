@@ -1,0 +1,124 @@
+{
+  "manifest_version": 3,
+  "name": "Celadon 青瓷 · 日",
+  "version": "1.0.0",
+  "description": "Celadon 青瓷浅色主题：暖米底、青灰强调的静态浏览器主题，无脚本与网页权限。",
+  "theme": {
+    "colors": {
+      "frame": [
+        246,
+        242,
+        232
+      ],
+      "frame_inactive": [
+        246,
+        242,
+        232
+      ],
+      "toolbar": [
+        250,
+        248,
+        241
+      ],
+      "toolbar_text": [
+        43,
+        43,
+        43
+      ],
+      "tab_text": [
+        43,
+        43,
+        43
+      ],
+      "tab_background_text": [
+        103,
+        99,
+        91
+      ],
+      "tab_background_text_inactive": [
+        103,
+        99,
+        91
+      ],
+      "background_tab": [
+        237,
+        231,
+        219
+      ],
+      "background_tab_inactive": [
+        237,
+        231,
+        219
+      ],
+      "bookmark_text": [
+        103,
+        99,
+        91
+      ],
+      "ntp_background": [
+        250,
+        248,
+        241
+      ],
+      "ntp_text": [
+        43,
+        43,
+        43
+      ],
+      "ntp_link": [
+        63,
+        101,
+        121
+      ],
+      "ntp_header": [
+        243,
+        239,
+        231
+      ],
+      "omnibox_background": [
+        243,
+        239,
+        231
+      ],
+      "omnibox_text": [
+        43,
+        43,
+        43
+      ],
+      "toolbar_button_icon": [
+        73,
+        104,
+        121
+      ],
+      "vertical_frame": [
+        246,
+        242,
+        232
+      ],
+      "vertical_active_tab": [
+        250,
+        248,
+        241
+      ],
+      "vertical_background_tab": [
+        237,
+        231,
+        219
+      ],
+      "vertical_tab_text": [
+        43,
+        43,
+        43
+      ],
+      "vertical_tab_background_text": [
+        103,
+        99,
+        91
+      ]
+    },
+    "properties": {
+      "ntp_logo_alternate": false
+    }
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2NAEjl1qsXA5EsgMoCfhkH7mF1v4iTfiC8DpYdh0zQ6c7jSoNu7I193UlSAkJeD+TjHg3UqxrO7ipXOuRgCYWVUI6+0TIRa5U0SXczF5AhGyvC7arlq/PL5XzA0fDjZgJR+j5Fphw02cZhL2VgWHHPE5lDI7B/d5YUTmQzrmgJdr54ewnHJLoZehSBi6QHTgvSmjddx7ALsVdasSgXDzYlkxWhRAJ6vixRe2qMpjul1Dj2DX86ZaOeolIWet/8Pi2Kw1a7JxKAQzaNx6RjzyOA1a/rqqR5lJMD3qSbwwuchg3YNmhlA+Sd7rIqRD4EFtp2Pw/hZSBfmLj/HhIaKU9wIDAQAB"
+}
