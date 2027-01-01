@@ -375,8 +375,8 @@ def main():
           "edge/release text files contain no private keys")
 
     check(png_size(edge / "assets" / "logo-300.png") == (300, 300), "edge/assets/logo-300.png is 300x300")
-    check(png_size(edge / "assets" / "screenshot-day-1280x800.png") == (1280, 800), "edge day screenshot is 1280x800")
-    check(png_size(edge / "assets" / "screenshot-night-1280x800.png") == (1280, 800), "edge night screenshot is 1280x800")
+    check(png_size(ROOT / "assets" / "screenshot-day-1280x800.png") == (1280, 800), "assets/screenshot-day-1280x800.png is 1280x800")
+    check(png_size(ROOT / "assets" / "screenshot-night-1280x800.png") == (1280, 800), "assets/screenshot-night-1280x800.png is 1280x800")
     check(png_size(ROOT / "vscode" / "icon.png") == (128, 128), "vscode/icon.png is 128x128")
     check((edge / "README.md").is_file() and (edge / "build.py").is_file(), "edge README.md and build.py present")
     for cmd in (edge / "open-install.cmd", edge / "switch-theme.cmd"):

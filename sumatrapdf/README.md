@@ -65,7 +65,7 @@
 1. **菜单**：设置 → 主题 → `Celadon Day` / `Celadon Night` / `Light`（立刻生效，自动写回 `Theme =`）。
 2. **命令面板**：`Ctrl+K` → `Set Theme 'Celadon Day'` / `'Celadon Night'`；内置还有 `Make Document Colors Follow Theme...`（off / smart / legacy）与 `Change Theme...`。
 3. **设置文件**：改 `Theme = ...`（下次读取生效）；`-appdata <dir>` 可指定另一套设置做隔离配置。
-4. `Shift+I`：仅本次会话临时反相页面（不写设置）。
+4. `Shift+I`：仅本次会话反相页面（不写设置）。
 5. **本目录 `.cmd` / 脚本**：整套切换（Theme + FixedPageUI 一起，边界优先）。
 6. **原生一键（可选）**：把 `native-shortcuts.txt` 的内容写进设置（`LastLightTheme = Celadon Day`、`LastDarkTheme = Celadon Night` + `Shortcuts` 两条）：
    - `Celadon Toggle Light Dark` → `CmdToggleLightDarkTheme`，键 `Ctrl + Alt + T`

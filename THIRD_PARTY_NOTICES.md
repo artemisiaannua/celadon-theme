@@ -20,7 +20,7 @@ The following third-party material is included in this repository and remains un
 ## Fonts and images
 
 - No font files are bundled or redistributed. Fonts mentioned in the documentation are suggestions; install them yourself under their respective licenses.
-- `vscode/icon.png` and `edge/assets/*` are original artwork / mock-ups created for this project and are released under the project's MIT license.
+- `vscode/icon.png`, `assets/*` (palette preview and mock-up screenshots) and `edge/assets/*` are original artwork / mock-ups created for this project and are released under the project's MIT license.
 
 ## 3. References and acknowledgements (nothing copied or redistributed)
 

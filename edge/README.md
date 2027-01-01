@@ -21,7 +21,7 @@ Windows 下也可以双击 `open-install.cmd`（打开本目录与 `edge://exten
 | `dist/Celadon-Day-1.0.0.crx` / `dist/Celadon-Night-1.0.0.crx` | CRX3 签名包（RSA-2048 新密钥签署；包内即同一份 ZIP 载荷） |
 | `dist/Celadon-Day-1.0.0.zip` / `dist/Celadon-Night-1.0.0.zip` | 只含 `manifest.json` 的确定性 ZIP（解压后「加载解压缩的扩展」） |
 | `release/` | 自包含安装文件夹：`README.md`、`SETTINGS.md`、上面 4 个安装包、`SHA256SUMS.txt` |
-| `assets/logo-300.png`、`assets/screenshot-{day,night}-1280x800.png` | 300×300 图标与 1280×800 效果样张（按清单 22 色自建、无头 Edge 渲染的静态样张） |
+| `assets/logo-300.png` | 300×300 图标；两张 1280×800 效果样张在仓库根 `assets/screenshot-{day,night}-1280x800.png`（按清单 22 色自建、无头 Edge 渲染） |
 | `build.py` | 校验清单 + 重打 ZIP / CRX + 同步 `release/`（`python build.py [--key-dir DIR]`） |
 | `SETTINGS.md` | Edge 推荐设置清单 |
 | `open-install.cmd` / `switch-theme.cmd` | Windows 快捷入口（纯 ASCII + CRLF，无 BOM） |
