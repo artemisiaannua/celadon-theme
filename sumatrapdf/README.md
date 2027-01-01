@@ -9,7 +9,7 @@
 | 文件 | 说明 |
 |---|---|
 | `themes/sumatrapdf-celadon-themes.txt` | 两套主题的完整定义（3.7 主题字段 19 个里除 `ErrorBackgroundColor` 外全部设置 = 18 个字段，色值全部来自 `palette.json`）；替换进 `SumatraPDF-settings.txt` 的 `Themes [...]` 段 |
-| `switch-celadon-theme.ps1` | 切换脚本（pwsh 7）：`-Mode Day|Night|Default|Keep`、`-PageColors on|off`、`-NoRestart`、`-SettingsPath`、`-ExePath`；优雅关闭 → 改设置 → 回读校验 → 重开 |
+| `switch-celadon-theme.ps1` | 切换脚本（pwsh 7）：`-Mode Day\|Night\|Default\|Keep`、`-PageColors on\|off`、`-NoRestart`、`-SettingsPath`、`-ExePath`；优雅关闭 → 改设置 → 回读校验 → 重开 |
 | `celadon-day.cmd` / `celadon-night.cmd` | 双击整套切到日 / 夜（保持当前页面底色开关状态） |
 | `celadon-default.cmd` | 回到内置 `Light` 主题 + PDF 原始颜色 |
 | `celadon-pagecolors-on.cmd` / `celadon-pagecolors-off.cmd` | 只切换「PDF 页面底色」：开启青瓷纸面 / 关闭恢复原始颜色（主题不变，当前须 Celadon Day/Night） |
@@ -77,15 +77,15 @@
 
 ### smart 方案（菜单切主题时页面自动跟随）与取舍
 
-把 `DocumentColorsFollowTheme = smart` 且 `FixedPageUI` 用默认色（`#000000 / #ffffff / #5FF5FC0C`），`Set Theme` 会同时换外壳与页面。实测代价：
+把 `DocumentColorsFollowTheme = smart` 且 `FixedPageUI` 用默认色（`#000000 / #ffffff / #5FF5FC0C`），`Set Theme` 会同时换外壳与页面。实际代价：
 
-- 页面底 = 主题 `BackgroundColor`（本包 = surface），与画布同色 → **没有纸面边界**；
+- 页面底 = 主题 `BackgroundColor`（这里设为 surface），与画布同色 → **没有纸面边界**；
 - 矢量图形会被反相变色（测试页红块→青），位图/照片保留原色；
 - 页面底是 surface 而不是 bg；页面改色开关变成 `Make Document Colors Follow Theme`（off / smart / legacy）。
 
 两者不要同时混用：跑过 `celadon-pagecolors-on.cmd` 后 `FixedPageUI` 是自定义色，此时 `smart` 会优先用 `FixedPageUI` 固定色（不随主题变）；要回原生 smart 先 `celadon-pagecolors-off.cmd` 还原默认再按 `Ctrl+Alt+P`。
 
-## 性能实测
+## 性能测试
 
 隔离 appdata、同一个测试 PDF，各跑 3 次：
 
@@ -100,7 +100,7 @@
 ## 来源与致谢
 
 - 主题字段格式（`Themes [...]`、3.7 的标签栏 / 通知 / 边框等字段）参考 **SumatraPDF 3.7 官方文档「Customize theme colors」**（<https://www.sumatrapdfreader.org/docs/Customize-theme-colors>）与文档列出的内置 `Light` 主题定义；只按同一字段结构填入青瓷色板，未复制其源码或素材。
-- 页面底色切换（`DocumentColorsFollowTheme = off / smart / legacy`）与命令面板条目（`CmdToggleLightDarkTheme`、`CmdSetDocumentColorsFollowTheme`）同样依据该文档，并在 SumatraPDF 3.7.0.26233 上实测。
+- 页面底色切换（`DocumentColorsFollowTheme = off / smart / legacy`）与命令面板条目（`CmdToggleLightDarkTheme`、`CmdSetDocumentColorsFollowTheme`）同样依据该文档，并在 SumatraPDF 3.7.0.26233 上验证过。
 - 推荐设置：见同目录 [`SETTINGS.md`](SETTINGS.md)。
 
 ## 许可

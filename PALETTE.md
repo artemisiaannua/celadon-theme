@@ -1,6 +1,6 @@
 # Celadon 青瓷 · 完整色板（1.0.0）
 
-> 机器可读权威源：[`palette.json`](palette.json)（本页表格全部由它生成）。VS Code / Obsidian / Edge 三端主题都取自这同一套色板：主题里出现的每个十六进制色（含 `#RRGGBBAA` 透明变体）都必须能在下面的 light / dark 表里找到基色。
+> 机器可读权威源：[`palette.json`](palette.json)（本页表格与数值均以它为准）。VS Code / Obsidian / Edge 三端主题都取自这同一套色板：主题里出现的每个十六进制色（含 `#RRGGBBAA` 透明变体）都必须能在下面的 light / dark 表里找到基色。
 > 色值自 0.9.1 起未变；0.9.5 新增 `error` 与 7 个 `syntax*` 键。
 
 ![色板预览](assets/palette-preview.png)

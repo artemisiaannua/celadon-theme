@@ -2,7 +2,7 @@
 
 ## 1.0.0 — 2027-01-01
 
-First public repository release (upload-ready). Four platform themes (VS Code, Obsidian, Edge, SumatraPDF), the complete palette and reproducible builds.
+First public release. Four platform themes (VS Code, Obsidian, Edge, SumatraPDF), the complete palette and reproducible builds.
 
 - **Versions unified at 1.0.0** across VS Code, Obsidian and Edge.
 - **VS Code**: bundled font defaults removed (`configurationDefaults` now only sets `editor.lineHeight: 1.78`); `settings.json` template no longer sets fonts; VS Code built-in base themes vendored and SHA-256 pinned, so `vscode/build.py` is reproducible without a local VS Code install; deterministic VSIX packaging.

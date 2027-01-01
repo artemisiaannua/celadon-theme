@@ -6,7 +6,7 @@
 
 安装包都在 [`release/`](release/) 文件夹里（自包含：安装说明、推荐设置、4 个安装包、校验值）：
 
-- **推荐：ZIP → 加载解压缩**（实测可用）——把 `Celadon-Day-1.0.0.zip`（或 Night）解压到空文件夹 → `edge://extensions` → 开发人员模式 → **加载解压缩的扩展** → 选那个文件夹。
+- **推荐：ZIP → 加载解压缩**（已验证可用）——把 `Celadon-Day-1.0.0.zip`（或 Night）解压到空文件夹 → `edge://extensions` → 开发人员模式 → **加载解压缩的扩展** → 选那个文件夹。
 - **CRX**：`edge://extensions` 打开开发人员模式后，把 `Celadon-Day-1.0.0.crx`（或 Night）拖进页面。Edge 116+ 默认禁用 `edge://` 页面的拖放、Edge 152+ 会把部分外部 CRX 安装标记为停用（`disable_reasons:[8192]`）；若提示“不再受支持 / 已停用”，请用上面的 ZIP 方式。
 - 装好后到 `edge://settings/appearance` →「主题」选 `Celadon 青瓷 · 日` / `Celadon 青瓷 · 夜`。
 - 装完请按 [`SETTINGS.md`](SETTINGS.md) 过一遍推荐设置（最关键：新标签页右上角齿轮 → 页面设置 → 背景 → 关闭「每日图片」）。
@@ -51,16 +51,16 @@ python build.py --key-dir <含 light.pem / night.pem 的目录>   # 或设环境
 ## 限制与已知现象
 
 - 不能自动日夜切换（Chromium 静态主题没有动态 API）；不能给菜单、侧边栏、网页上色；不能改圆角、阴影、边框粗细。
-- **InPrivate 窗口不跟随主题**：Edge 158 实测普通窗口生效，InPrivate 仍为默认深色（补 `*_incognito` 键实测无效，保持 22 色）。
+- **InPrivate 窗口不跟随主题**：Edge 158 上普通窗口生效，InPrivate 仍为默认深色（补 `*_incognito` 键没有效果，保持 22 色）。
 - **新标签页背景**：Edge 的新标签页有自己的背景设置。开着「每日图片」会盖住主题底色，首次打开还可能先显示缓存的旧图、刷新后才回到青瓷底色。解决：新标签页右上角齿轮 → 页面设置 → 背景 → 关闭「每日图片」（或设为跟随主题）。注意 Edge 在安装 / 切换 / 更新主题时会把「每日图片」重新打开一次，装完主题要再关一遍。
-- **地址栏输入框底色**由 Edge 从 `toolbar` 自动派生（日 `#DDDBD5` / 夜 `#151310`）；实测 `toolbar_field` / `toolbar_field_focus` / `omnibox_background` 写入不生效，清单保持 22 色。夜间 `toolbar` 取 `surfaceAlt`（`#2E2A24`），比 `bg` 亮一档，使地址栏从近黑变为暖黑。
+- **地址栏输入框底色**由 Edge 从 `toolbar` 自动派生（日 `#DDDBD5` / 夜 `#151310`）；`toolbar_field` / `toolbar_field_focus` / `omnibox_background` 写入不会生效，清单保持 22 色。夜间 `toolbar` 取 `surfaceAlt`（`#2E2A24`），比 `bg` 亮一档，使地址栏从近黑变为暖黑。
 - Edge 152+ 对外部 CRX 安装会标记停用（`disable_reasons:[8192]`）；装不上就用 ZIP + 加载解压缩。
 - 卸载：`edge://extensions` 移除对应条目，再到 `edge://settings/appearance` 选回默认主题即可完全还原。
 
 ## 来源与致谢
 
 - 使用 Microsoft Edge / Chromium 原生的静态主题清单写法（`manifest_version: 3` + `theme.colors` 22 键）直接写成，**不基于其它主题改色**，没有上游素材或字体。
-- 主题字段含义参考 Microsoft Edge / Chromium 扩展主题文档；地址栏字段由 Edge 从 `toolbar` 派生（实测记录见上文）。
+- 主题字段含义参考 Microsoft Edge / Chromium 扩展主题文档；地址栏字段由 Edge 从 `toolbar` 派生（验证结果见上文）。
 
 ## 许可
 

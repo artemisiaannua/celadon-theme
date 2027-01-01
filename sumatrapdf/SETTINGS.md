@@ -10,4 +10,4 @@
 | 6 | 原生一键（可选） | 把 `native-shortcuts.txt` 写进设置：`Ctrl+Alt+T` 日↔夜、`Ctrl+Alt+P` 页面跟随开↔关 | 需 `smart` + `FixedPageUI` 默认色时，Toggle Light/Dark 才是完整的一键全量切换 |
 | 7 | `LastLightTheme` / `LastDarkTheme` | `Celadon Day` / `Celadon Night` | 配合 `Theme = System` 跟随系统明暗；Toggle Light/Dark 也用它 |
 
-> 本机建议（只想看白天 + 不改 PDF 底色）：`Theme = Celadon Day`、`DocumentColorsFollowTheme = off`、`FixedPageUI` 默认色，不需要任何快捷键 / 脚本。
+> 省心用法（只想看白天 + 不改 PDF 底色）：`Theme = Celadon Day`、`DocumentColorsFollowTheme = off`、`FixedPageUI` 默认色，不需要任何快捷键 / 脚本。

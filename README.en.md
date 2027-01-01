@@ -90,11 +90,12 @@ Full licenses and attributions: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.m
 ├── CHANGELOG.md
 ├── LICENSE                  MIT
 ├── THIRD_PARTY_NOTICES.md   upstream MIT attributions & credits (VS Code built-in themes / Minimal / SumatraPDF docs)
-├── PALETTE.md               full palette reference (generated from palette.json)
+├── PALETTE.md               full palette reference (values follow palette.json)
 ├── palette.json             palette source of truth: light / dark, mapping, typography
 ├── build.py                 rebuild every artefact
 ├── verify.py                full repository checks (version, palette, artefacts, hygiene)
 ├── .gitignore / .gitattributes
+├── assets/palette-preview.png  palette preview (1600×1000)
 ├── vscode/                  VS Code example
 │   ├── SETTINGS.md / README.md / package.json / settings.json / LICENSE / icon.png
 │   ├── build.py             theme generator (vendored, SHA-256 pinned base)
@@ -129,7 +130,7 @@ python build.py     # rebuild every artefact
 python verify.py    # run all checks (exit code 0 = everything passes)
 ```
 
-- `vscode/build.py` reads `vscode/upstream/theme-defaults/` (six VS Code built-in theme files pinned by `SHA256SUMS.txt`), expands their include chain and overrides colours → `vscode/themes/*.json`. **No local VS Code installation is needed** — identical output on any machine.
+- `vscode/build.py` reads `vscode/upstream/theme-defaults/` (six VS Code built-in theme files pinned by `SHA256SUMS.txt`), expands their include chain and overrides colours → `vscode/themes/*.json`. **No VS Code installation is needed** — identical output on any machine.
 - `vscode/build_vsix.py` writes a deterministic VSIX (fixed timestamps and entry order) → `vscode/dist/Celadon-<version>.vsix`.
 - `obsidian/build.py` verifies the Minimal 9.1.4 SHA-256, then concatenates the verbatim upstream + `celadon.css` → `obsidian/theme.css`.
 - `edge/build.py` validates both manifests (version, 22 colours, all colours inside `palette.json`) → writes `edge/dist/*.zip` (fixed timestamp) → syncs `edge/release/` (README, SETTINGS, the four packages, `SHA256SUMS.txt`).
@@ -143,7 +144,7 @@ python verify.py    # run all checks (exit code 0 = everything passes)
 
 ## Version
 
-See [`CHANGELOG.md`](CHANGELOG.md): current **1.0.0** (0.9.6 removed VS Code font defaults; 0.9.5 was the commercial-grade review remediation; 0.9.1–0.9.4 were internal iterations).
+See [`CHANGELOG.md`](CHANGELOG.md): current **1.0.0** (0.9.6 removed VS Code font defaults; 0.9.5 was the commercial-grade review remediation; 0.9.1–0.9.4 were early iterations).
 
 ## License
 

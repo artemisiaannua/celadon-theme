@@ -8,7 +8,7 @@
 
 ![Celadon 青瓷色板预览](assets/palette-preview.png)
 
-核心 token（完整 34 项、12 类语法色、ANSI 16 色、分支 10 色见 [`PALETTE.md`](PALETTE.md)，机器可读权威源 [`palette.json`](palette.json)）：
+核心 token（完整 34 项、12 类语法色、ANSI 16 色、分支 10 色见 [`PALETTE.md`](PALETTE.md)，机器可读版 [`palette.json`](palette.json)）：
 
 | Token | Light | Dark | 用途 |
 |---|---|---|---|
@@ -21,7 +21,7 @@
 | `link` | `#3F6579` | `#8FAEBD` | 链接 |
 | `active` | `#EDE7DB` | `#3A342C` | 悬停 / 当前项 |
 
-对比度：正文与常用前景均 ≥ 4.5:1；控件边框 ≥ 3:1。示例里出现的每个颜色（含 `#RRGGBBAA` 透明变体）都必须能在 `palette.json` 的 light / dark 中找到基色，`verify.py` 会强制检查。
+对比度：正文与常用前景均 ≥ 4.5:1；控件边框 ≥ 3:1。示例里出现的每个颜色（含 `#RRGGBBAA` 透明变体）都必须能在 `palette.json` 的 light / dark 中找到基色，`verify.py` 会检查。
 
 ## 四个应用示例
 
@@ -90,11 +90,12 @@
 ├── CHANGELOG.md
 ├── LICENSE                   MIT
 ├── THIRD_PARTY_NOTICES.md    上游 MIT 归属与致谢（VS Code 内置主题 / Minimal / SumatraPDF 文档）
-├── PALETTE.md                完整色板文档（由 palette.json 生成）
+├── PALETTE.md                完整色板文档（数值以 palette.json 为准）
 ├── palette.json              色板权威源：light / dark、mapping、typography
 ├── build.py                  一键重建全部产物
 ├── verify.py                 全仓校验（版本、色板、产物、卫生）
 ├── .gitignore / .gitattributes
+├── assets/palette-preview.png  色板预览图（1600×1000）
 ├── vscode/                   VS Code 示例
 │   ├── SETTINGS.md / README.md / package.json / settings.json / LICENSE / icon.png
 │   ├── build.py              主题生成器（vendor 基底，SHA-256 锁定）
@@ -129,7 +130,7 @@ python build.py     # 重建全部产物
 python verify.py    # 运行全部校验（退出码 0 表示全过）
 ```
 
-- `vscode/build.py`：读 `vscode/upstream/theme-defaults/`（由 `SHA256SUMS.txt` 锁定的 6 个 VS Code 内置主题文件）展开 include 链后逐键覆写 → `vscode/themes/*.json`；**不需要本机安装 VS Code**，任何机器重建结果一致。
+- `vscode/build.py`：读 `vscode/upstream/theme-defaults/`（由 `SHA256SUMS.txt` 锁定的 6 个 VS Code 内置主题文件）展开 include 链后逐键覆写 → `vscode/themes/*.json`；**不需要预先安装 VS Code**，任何机器重建结果一致。
 - `vscode/build_vsix.py`：固定时间戳、固定条目顺序的确定性 VSIX → `vscode/dist/Celadon-<version>.vsix`。
 - `obsidian/build.py`：校验 Minimal 9.1.4 原文 SHA-256 → 原文 + `celadon.css` 叠加 → `obsidian/theme.css`（Minimal 改色版的全部改动都只在 `celadon.css` 里）。
 - `edge/build.py`：校验清单（版本、22 色、色值都在 `palette.json` 内）→ 写 `edge/dist/*.zip`（固定时间戳）→ 同步 `edge/release/`（复制 README / SETTINGS / 4 个包 + 生成 `SHA256SUMS.txt`）。
@@ -143,7 +144,7 @@ python verify.py    # 运行全部校验（退出码 0 表示全过）
 
 ## 版本
 
-见 [`CHANGELOG.md`](CHANGELOG.md)：当前 **1.0.0**（0.9.6：VS Code 去字体默认；0.9.5：商业级审查整改；更早 0.9.1–0.9.4 为内部迭代）。
+见 [`CHANGELOG.md`](CHANGELOG.md)：当前 **1.0.0**（0.9.6：VS Code 去字体默认；0.9.5：商业级审查整改；0.9.1–0.9.4 为早期版本）。
 
 ## 许可
 
